@@ -10,17 +10,19 @@
 namespace beman::bounds_test::detail {
 
 constexpr bool can_div(auto a, auto b, auto c) noexcept {
-  using T = decltype(c);
-  if constexpr (std::signed_integral<T>) {
-    if (a == std::numeric_limits<T>::min() && b == -1) return false;
-  }
-  return b;
+    using T = decltype(c);
+    if constexpr (std::signed_integral<T>) {
+        if (a == std::numeric_limits<T>::min() && b == -1)
+            return false;
+    }
+    return b;
 }
 
 constexpr bool can_shift(auto /* a */, auto b, auto c) noexcept {
-  if constexpr (std::signed_integral<decltype(b)>)
-    if (b < 0) return false;
-  return b < std::numeric_limits<std::make_unsigned_t<decltype(c)>>::digits;
+    if constexpr (std::signed_integral<decltype(b)>)
+        if (b < 0)
+            return false;
+    return b < std::numeric_limits<std::make_unsigned_t<decltype(c)>>::digits;
 }
 
 } // namespace beman::bounds_test::detail
