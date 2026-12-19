@@ -7,17 +7,11 @@
 
 namespace beman::bounds_test::detail {
 
-constexpr bool can_add(auto a, auto b, auto c) noexcept {
-  return !__builtin_add_overflow(a, b, &c);
-}
+constexpr bool can_add(auto a, auto b, auto c) noexcept { return !__builtin_add_overflow(a, b, &c); }
 
-constexpr bool can_sub(auto a, auto b, auto c) noexcept {
-  return !__builtin_sub_overflow(a, b, &c);
-}
+constexpr bool can_sub(auto a, auto b, auto c) noexcept { return !__builtin_sub_overflow(a, b, &c); }
 
-constexpr bool can_mul(auto a, auto b, auto c) noexcept {
-  return !__builtin_mul_overflow(a, b, &c);
-}
+constexpr bool can_mul(auto a, auto b, auto c) noexcept { return !__builtin_mul_overflow(a, b, &c); }
 
 } // namespace beman::bounds_test::detail
 
