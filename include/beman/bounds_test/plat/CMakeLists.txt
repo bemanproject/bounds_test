@@ -1,23 +1,26 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+
 check_plat(HAS_GNU_OVERFLOW HAS_MSVC_OVERFLOW)
 
-if(HAS_GNU_OVERFLOW)
-    target_include_directories(
-        beman.bounds_test
-        PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/gnu>
-    )
-    # elseif(HAS_MSVC_OVERFLOW)
-    #   target_include_directories(
-    #     beman.bounds_test
-    #     PUBLIC
-    #         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/msvc>
-    #   )
+if(BEMAN_BOUNDS_TEST_USE_MODULES)
+    set(_plat_scope PUBLIC)
 else()
-    target_include_directories(
-        beman.bounds_test
-        PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/generic>
-    )
+    set(_plat_scope INTERFACE)
 endif()
+
+if(HAS_GNU_OVERFLOW)
+    set(_plat_dir gnu)
+    # elseif(HAS_MSVC_OVERFLOW)
+    #     set(_plat_dir msvc)
+else()
+    set(_plat_dir generic)
+endif()
+
+target_include_directories(
+    beman.bounds_test
+    ${_plat_scope}
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${_plat_dir}>
+)
 
 include(GNUInstallDirs)
 

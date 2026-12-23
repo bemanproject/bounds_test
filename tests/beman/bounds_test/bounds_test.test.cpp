@@ -4,11 +4,7 @@
 #include <tuple>
 #include <type_traits>
 
-#ifdef __INTELLISENSE__
-    #include <beman/bounds_test/bounds_test.hpp>
-#else
-import beman.bounds_test;
-#endif
+#include <beman/bounds_test/bounds_test.hpp>
 
 namespace bt = beman::bounds_test;
 

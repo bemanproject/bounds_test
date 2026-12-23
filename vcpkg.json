@@ -1,20 +1,10 @@
 {
   "name": "beman-bounds-test",
-  "version": "0.1.0",
-  "description": "A library for checking integer operation boundary conditions",
-  "maintainers": [
-    "Rishyak Panchal <hello@rishyak.com>",
-    "Vito Gamberini <vito@gamberini.email>"
-  ],
-  "license": "Apache-2.0 WITH LLVM-exception",
+  "version-semver": "0.1.0",
   "dependencies": [
-    "catch2"
-  ],
-  "vcpkg-configuration": {
-    "default-registry": {
-      "kind": "git",
-      "baseline": "9e593bb18ea69cc5095e012465dcd675a822ed0d",
-      "repository": "https://github.com/microsoft/vcpkg.git"
+    {
+      "name": "catch2",
+      "host": true
     }
-  }
+  ]
 }

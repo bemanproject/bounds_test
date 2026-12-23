@@ -3,6 +3,8 @@
 #ifndef BEMAN_BOUNDS_TEST_PLAT_PLAT_HPP
 #define BEMAN_BOUNDS_TEST_PLAT_PLAT_HPP
 
+#include <beman/bounds_test/config.hpp>
+
 #include <beman/bounds_test/plat/common.hpp>
 
 namespace beman::bounds_test::detail {

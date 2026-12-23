@@ -3,9 +3,13 @@
 #ifndef BEMAN_BOUNDS_TEST_PLAT_COMMON_HPP
 #define BEMAN_BOUNDS_TEST_PLAT_COMMON_HPP
 
-#include <concepts>
-#include <limits>
-#include <type_traits>
+#include <beman/bounds_test/config.hpp>
+
+#if !BEMAN_BOUNDS_TEST_USE_MODULES()
+    #include <concepts>
+    #include <limits>
+    #include <type_traits>
+#endif
 
 namespace beman::bounds_test::detail {
 

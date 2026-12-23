@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
-#include <iostream>
-#include <optional>
-#include <type_traits>
+#include <beman/bounds_test/config.hpp>
+#include <beman/bounds_test/bounds_test.hpp>
 
-// Alternatively: #include <beman/bounds_test/bounds_test.hpp>
-import beman.bounds_test;
+#if BEMAN_BOUNDS_TEST_USE_MODULES()
+import std;
+#else
+    #include <iostream>
+    #include <optional>
+    #include <type_traits>
+#endif
 
 namespace bt = beman::bounds_test;
 

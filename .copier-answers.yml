@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Standard answers and internal state managed by Copier
+# _src_path is pinned to upstream so 'copier update' works even when the
+# project was copied from a local checkout.
+_commit: v2.4.1-34-g2942b43
+_src_path: gh:bemanproject/exemplar
+description: A library for checking integer operation boundary conditions
+maintainer: rishyak
+minimum_cpp_build_version: '20'
+paper: P1619
+project_name: bounds_test
+unit_test_library: catch2
+# Hidden variables manually tracked because 'when: false' omits them from _copier_answers
+owner: "bemanproject"
+ci_tests_cron: "10 16 * * 0"
+pre_commit_update_cron: "15 13 * * 3"

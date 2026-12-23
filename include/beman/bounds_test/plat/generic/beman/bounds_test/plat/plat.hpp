@@ -3,8 +3,12 @@
 #ifndef BEMAN_BOUNDS_TEST_PLAT_PLAT_HPP
 #define BEMAN_BOUNDS_TEST_PLAT_PLAT_HPP
 
-#include <concepts>
-#include <limits>
+#include <beman/bounds_test/config.hpp>
+
+#if !BEMAN_BOUNDS_TEST_USE_MODULES()
+    #include <concepts>
+    #include <limits>
+#endif
 
 #include <beman/bounds_test/plat/common.hpp>
 
